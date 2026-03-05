@@ -1,0 +1,19 @@
+
+
+#### 1. Instant Battery Extension (User Habits)
+
+Based on our *Component Power Model* (Model 1), specific behaviors yield immediate gains:
+
+- **Embrace the Dark Mode (OLED Physics)**
+    - *Model Insight:* Screen power is linear to the "Color Factor" $C(t)$. Black pixels consume near-zero energy.
+    - *Action:* Enable system-wide **Dark Mode**. This reduces active pixel load, saving up to 40% of display energy compared to white backgrounds.
+
+- **Prefer WiFi over Cellular**
+    - *Model Insight:* The *Hybrid Network Model* reveals Cellular data has a high "Tail Effect" (interface stays active for $\tau \approx 12.5s$ after data stops).
+    - *Action:* Switch to WiFi when available. Avoid sporadic background data syncs which trigger the high-energy tail repeatedly.
+
+- **Manage the "GPS Burst"**
+    - *Model Insight:* Time-to-Fix ($t_{fix}$) decays exponentially with SNR.
+    - *Action:* Disable high-accuracy GPS in basements or tunnels.
+
+----

@@ -1,0 +1,224 @@
+﻿\documentclass{beamer}
+\usepackage[size=a3,orientation=landscape,scale=1.4]{beamerposter}
+\usetheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage[libertine]{newtxmath}
+\usepackage{graphicx,tikz,tcolorbox}
+\tcbuselibrary{skins}
+\usetikzlibrary{shadows,fadings,patterns,shapes.geometric,arrows.meta}
+\usepackage{fontawesome5} % Option: if fontawesome is not available, we use tikz icons
+\usepackage{enumitem}
+
+% --- Custom TikZ Icons Definitions (High-End & Larger) ---
+\newcommand{\iconDark}{\tikz[baseline=-0.6ex, scale=0.85]{
+    \shade[ball color=black!80] (0,0) circle (0.4);
+    \fill[yellow!90!white, drop shadow={opacity=0.3}] (90:0.4) arc (90:-90:0.4) -- cycle;
+    \draw[white!30, thin] (0,0) circle (0.4);
+}}
+\newcommand{\iconWifi}{\tikz[baseline=-0.6ex, scale=0.85]{
+    \fill[blue!70!black, drop shadow] (0,-0.2) circle (0.1);
+    \foreach \r/\c in {0.3/blue!80, 0.55/blue!70, 0.8/blue!60} 
+        \draw[line width=2.5pt, \c, cap=round] (135:\r) arc (135:45:\r);
+}}
+\newcommand{\iconBattery}{\tikz[baseline=-0.6ex, scale=0.9]{
+    \shade[top color=green!20, bottom color=white] (0,0) rectangle (0.8,0.45);
+    \draw[line width=1.2pt, gray!80, rounded corners=1pt] (0,0) rectangle (0.8,0.45);
+    \fill[gray!60] (0.82,0.12) rectangle (0.9,0.33);
+    \fill[green!60!black, drop shadow] (0.25,0.08) -- (0.55,0.28) -- (0.45,0.28) -- (0.55,0.4) -- (0.25,0.2) -- (0.35,0.2) -- cycle; 
+}}
+\newcommand{\iconThermometer}{\tikz[baseline=-0.6ex, scale=0.75]{
+    \draw[line width=3pt, red!80!black, line cap=round] (0,-0.1) -- (0,0.6);
+    \shade[ball color=red!80] (0,-0.15) circle (0.22);
+    \foreach \y in {0.1, 0.3, 0.5} \draw[white, thick] (-0.05,\y) -- (0.05,\y);
+}}
+\newcommand{\iconNetwork}{\tikz[baseline=-0.6ex, scale=0.8]{
+    \foreach \pos/\col in {(0,0)/orange!80, (0.5,0.4)/orange!60, (1,0)/orange!80}
+        \shade[ball color=\col] \pos circle (0.15);
+    \draw[thick, orange!80!black] (0,0)--(0.5,0.4)--(1,0)--(0,0);
+    \draw[thick, orange!90!black, ->, >=stealth] (1.1,0.2) -- (1.4,0.5);
+}}
+\newcommand{\iconGraph}{\tikz[baseline=-0.6ex, scale=0.8]{
+    \draw[thick, ->, black!60] (0,0) -- (0,0.8);
+    \draw[thick, ->, black!60] (0,0) -- (0.8,0);
+    \draw[blue!80, verify,line width=1.5pt] (0,0.1) .. controls (0.3,0.7) .. (0.8,0.5);
+}}
+\newcommand{\iconCar}{\tikz[baseline=-0.6ex, scale=0.8]{
+    \shade[top color=purple!40, bottom color=purple!70] (0,0) rectangle (1.2,0.4);
+    \fill[purple!80!black] (0.2,0.4) rectangle (1.0,0.65);
+    \draw[fill=black!80] (0.25,0) circle (0.16);
+    \draw[fill=black!80] (0.95,0) circle (0.16);
+}}
+
+% Update Sticky Note Style for column layout
+\tcbset{
+    stickyNote/.style={
+        enhanced,
+        colback=#1!10,
+        colframe=#1!30,
+        coltext=black,
+        fontupper=\fontsize{14}{18}\selectfont,
+        fonttitle=\fontsize{18}{22}\bfseries\selectfont,
+        title filled,
+        arc=8pt,
+        drop shadow={shadow xshift=3pt, shadow yshift=-3pt, opacity=0.3},
+        boxrule=2pt,
+        width=\linewidth,
+        valign=top,
+        sharp corners=south,
+        underlay={
+            \pattern[pattern=north east lines, pattern color=#1!20] 
+            (interior.south west) rectangle (interior.north east);
+        },
+        bottom=10pt, top=10pt, left=10pt, right=10pt
+    }
+}
+
+\definecolor{StickyBlue}{RGB}{65,105,225}    % User Habits
+\definecolor{StickyGreen}{RGB}{34,139,34}    % Charging Habits
+\definecolor{StickyOrange}{RGB}{255,140,0}   % OS Optimization
+\definecolor{StickyPurple}{RGB}{123,31,162}  % Generalization
+
+\begin{document}
+\begin{frame}[fragile]\centering
+    \vspace{0.5cm}
+
+    \begin{columns}[t, onlytextwidth]
+        
+        % --- LEFT COLUMN (Consumer/User Focus) ---
+        \begin{column}{0.48\textwidth}
+            
+            % Box 1: User Habits
+            \begin{tcolorbox}[stickyNote=StickyBlue, title={1. Instant Battery Extension Tips (For Users)}]
+                Based on our power consumption model, these simple habits can significantly extend your daily usage:
+                \begin{itemize}[leftmargin=*, itemsep=8pt]
+                    \item \textbf{Embrace Dark Mode \& Auto-Brightness}
+                    \begin{itemize}[leftmargin=*, font=\small]
+                        \item \textit{Insight:} The screen is a primary power drain. Dark mode reduces OLED power consumption by $\approx$70\%.
+                        \item \textit{Action:} Enable Dark Mode system-wide. Set auto-brightness to maintain medium levels (approx. 500 lux) rather than manually maximizing brightness.
+                    \end{itemize}
+
+                    \item \textbf{Prioritize WiFi \& Optimize Location}
+                    \begin{itemize}[leftmargin=*, font=\small]
+                        \item \textit{Insight:} WiFi is far more efficient than cellular data (avoiding the 12.5s signal "tail effect"). GPS usage in weak signal areas drains massive power.
+                        \item \textit{Action:} Connect to WiFi whenever available. Disable location services for non-navigation apps to cut location-based power drain by over 50\%.
+                    \end{itemize}
+                \end{itemize}
+            \end{tcolorbox}
+            
+            \par\vspace{0.8cm}
+
+            % Box 2: Charging Habits
+            \begin{tcolorbox}[stickyNote=StickyGreen, title={2. Maximize Battery Lifespan (Charging Habits)}]
+                Our oxidative aging model suggests these practices can extend battery health by 1-2 years:
+                \begin{itemize}[leftmargin=*, itemsep=8pt]
+                    \item \textbf{Adhere to the "20-80\%" Charging Rule}
+                    \par
+                    \begin{center}
+                    \begin{tikzpicture}[scale=0.9, >=stealth, font=\small]
+                        % Expanded width (0 to 12)
+                        % Battery Body
+                        \draw[thick, fill=white, rounded corners=4pt, drop shadow] (0,0) rectangle (12,2.5);
+                        \fill[gray!80, rounded corners=2pt] (12,0.8) rectangle (12.5,1.7); % terminal
+
+                        % Zones visualization
+                        % 0-20% (Red - High Stress)
+                        \fill[red!30] (0.2,0.2) rectangle (2.4,2.3);
+                        % 20-80% (Green - Optimal)
+                        \fill[green!20] (2.4,0.2) rectangle (9.6,2.3);
+                        % 80-100% (Red - High Swelling Stress)
+                        \fill[red!30] (9.6,0.2) rectangle (11.8,2.3);
+
+                        % Zone Separators
+                        \draw[dashed, thick, gray] (2.4,0.2) -- (2.4,2.3);
+                        \draw[dashed, thick, gray] (9.6,0.2) -- (9.6,2.3);
+
+                        % Text Labels - Bigger and distinct
+                        \node[text=red!80!black, font=\bfseries, align=center] at (1.3, 1.25) {Stress\\[3pt]Risk};
+                        \node[text=red!80!black, font=\bfseries, align=center] at (10.7, 1.25) {Stress\\[3pt]Risk};
+                        
+                        \node[text=green!40!black, font=\bfseries\large] at (6.0, 1.4) {$\star$ Optimal Zone (20--80\%) $\star$};
+                        \node[text=green!50!black, font=\itshape\footnotesize] at (6.0, 0.9) {Minimizes SEI Growth \& Chemical Aging};
+
+                        % Percentage Axis
+                        \foreach \x/\txt in {0/0\%, 2.4/20\%, 9.6/80\%, 12/100\%}
+                            \node[below=2pt, font=\sffamily\bfseries] at (\x,0) {\txt};
+                    \end{tikzpicture}
+                    \end{center}
+                    \begin{itemize}[leftmargin=*, font=\small]
+                        \item \textit{Insight:} Charging to 100\% or draining to 0\% doubles the chemical stress.
+                        \item \textit{Action:} Stop charging at $\approx$80\% and recharge before dropping below 20\%.
+                    \end{itemize}
+
+                    \item \textbf{Avoid High-Temperature Charging}
+                    \begin{itemize}[leftmargin=*, font=\small]
+                        \item \textit{Insight:} High temperatures accelerate chemical aging.
+                        \item \textit{Action:} Never charge in direct sunlight or under pillows.
+                    \end{itemize}
+                \end{itemize}
+            \end{tcolorbox}
+
+        \end{column}
+
+        % --- RIGHT COLUMN (System/Future Focus) ---
+        \begin{column}{0.48\textwidth}
+            
+            % Box 3: OS Optimization
+            \begin{tcolorbox}[stickyNote=StickyOrange, title={3. OS-Level Power Optimization (For Developers)}]
+                Based on our thermal coupling and component analysis, we propose these kernel-level strategies:
+                \begin{itemize}[leftmargin=*, itemsep=8pt]
+                    \item \textbf{Intelligent Network Request Coalescing}
+                    \par
+                    \begin{center}
+                    \begin{tikzpicture}[scale=0.7, every node/.style={scale=0.8}]
+                        % Axis
+                        \draw[->] (0,0) -- (6.5,0) node[right] {$t$};
+                        % Bad case
+                        \foreach \x in {0.5, 1.5, 2.5, 3.5, 5.0} \draw[red, thick] (\x,0) -- (\x,0.8);
+                        \node[red] at (2.5, 1.2) {\scriptsize Scattered (High Tail Energy)};
+                        % Good case
+                        \fill[green!50!black, opacity=0.3] (5.5,0) rectangle (6.2,1.5);
+                        \draw[green!60!black, thick] (5.6,0) -- (5.6,0.8);
+                        \draw[green!60!black, thick] (5.9,0) -- (5.9,0.8);
+                        \draw[green!60!black, thick] (6.1,0) -- (6.1,0.8);
+                        \node[green!50!black] at (5.85, 1.8) {\scriptsize Coalesced};
+                    \end{tikzpicture}
+                    \end{center}
+                    \begin{itemize}[leftmargin=*, font=\small]
+                        \item \textit{Proposal:} The cellular radio entails high energy costs for state transitions.
+                        \item \textit{Strategy:} Batch non-urgent background requests into 10-minute windows.
+                    \end{itemize}
+
+                    \item \textbf{Predictive Thermal Management}
+                    \begin{itemize}[leftmargin=*, font=\small]
+                        \item \textit{Strategy:} Implement predictive algorithms based on CPU load to forecast temperature spikes.
+                    \end{itemize}
+                \end{itemize}
+            \end{tcolorbox}
+
+            \par\vspace{0.8cm}
+
+            % Box 4: Generalization
+            \begin{tcolorbox}[stickyNote=StickyPurple, title={4. Future Outlook \& Scalability}]
+                Our framework is versatile and can be adapted to optimize a wide range of devices:
+                \begin{itemize}[leftmargin=*, itemsep=8pt]
+                    \item \textbf{Cross-Platform Adaptation (Wearables \& Laptops)}
+                    \begin{itemize}[leftmargin=*, font=\small]
+                        \item \textit{Application:} Simplify sensor power models for smartwatches or optimize multi-core power distribution for laptops.
+                        \item \textit{Impact:} Targeted optimization for device-specific bottlenecks can significantly extend autonomy across the entire portable ecosystem.
+                    \end{itemize}
+
+                    \item \textbf{AI-Driven Personalization}
+                    \begin{itemize}[leftmargin=*, font=\small]
+                        \item \textit{Vision:} Static power policies cannot fit every user behavior pattern perfectly.
+                        \item \textit{Future Work:} Integrate on-device AI to learn individual usage habits. The system could automatically tailor power-saving strategies (e.g., pre-loading data on WiFi) without manual intervention.
+                    \end{itemize}
+                \end{itemize}
+            \end{tcolorbox}
+
+        \end{column}
+    \end{columns}
+\end{frame}
+\end{document}
